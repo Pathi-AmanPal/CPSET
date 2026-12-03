@@ -1,10 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   CPSET — Premium Design System
-   Apple-grade motion, terminal typography, true glassmorphism
+   CPSET — Fresh Redesign
+   Pure black base, ready for 3D component integration
 ───────────────────────────────────────────────────────────────────────────── */
 
-/* JetBrains Mono for terminal feel + Inter for body */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,44 +11,22 @@
 
 /* ── Design Tokens ── */
 :root {
-  /* Background void */
-  --bg:          #060810;
-  --bg-surface:  #0A0D1F;
-  --bg-card:     #0C0F24;
+  --bg: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #111111;
 
-  /* Brand palette */
-  --cobalt:      #5A8AFF;
-  --cobalt-dim:  #3B6ADB;
-  --violet:      #9B7FFF;
-  --violet-dim:  #7C5FE0;
-  --fuchsia:     #D946EF;
+  --border: #1a1a1a;
+  --border-light: #222222;
 
-  /* Text hierarchy */
-  --text-primary:   #F0F4FF;
-  --text-secondary: #8993B0;
-  --text-muted:     #4D5580;
-  --text-code:      #7FDBCA;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #555555;
 
-  /* Glow tokens */
-  --glow-cobalt:  rgba(90, 138, 255, 0.55);
-  --glow-violet:  rgba(155, 127, 255, 0.55);
+  --accent: #6e8eae;
+  --accent-light: #91a9c2;
+  --highlight: #c9d5e1;
 
-  /* Surfaces */
-  --glass-fill:   rgba(10, 13, 31, 0.65);
-  --glass-border: rgba(90, 138, 255, 0.14);
-  --glass-blur:   14px;
-
-  /* Timing — Apple spring presets */
-  --spring-crisp:  cubic-bezier(0.34, 1.56, 0.64, 1);   /* bouncy, for hover lifts */
-  --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);       /* critically damped, for modals */
-  --spring-fast:   cubic-bezier(0.16, 1, 0.3, 1);        /* drawer/sheet */
-
-  /* Legacy aliases (keep existing components working) */
-  --surface:  var(--bg-surface);
-  --royal:    #E8ECFF;
-  --body:     var(--text-secondary);
-  --heading:  var(--text-primary);
-  --alert:    #FF4466;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ── Reset & Base ── */
@@ -61,337 +38,108 @@
 
 html {
   scroll-behavior: smooth;
-  /* Optical-size hint for JetBrains Mono */
   font-optical-sizing: auto;
+  background-color: #000000;
 }
 
 body {
-  background-color: var(--bg);
+  background-color: #000000 !important;
   color: var(--text-secondary);
-  /* Terminal-style: JetBrains Mono primary, Inter for prose */
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  /* Subtle noise grain for depth */
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.022'/%3E%3C/svg%3E"),
-    none;
+  line-height: 1.6;
 }
 
-/* Headings use Inter for contrast */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   color: var(--text-primary);
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-/* Inline code elements inherit terminal font */
 code, pre, kbd, samp, .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', Consolas, monospace;
 }
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #04060F; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000000; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(90, 138, 255, 0.3);
-  border-radius: 3px;
+  background: #222222;
+  border-radius: 2px;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--cobalt); }
-
-/* ── Hide default cursor globally on desktop pointer devices (custom TargetCursor replaces it) ── */
-@media (hover: hover) and (pointer: fine) {
-  *, *::before, *::after {
-    cursor: none !important;
-  }
-}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 /* ── Selection ── */
 ::selection {
-  background: rgba(90, 138, 255, 0.22);
-  color: #E8ECFF;
+  background: rgba(110, 142, 174, 0.25);
+  color: var(--text-primary);
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   COMPONENT LAYER
-───────────────────────────────────────────────────────────────────────────── */
+/* ── Shared component classes (referenced by Hero / IntroStrip, previously undefined) ── */
 @layer components {
-
-  /* ── True Glassmorphism ── */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#6E8EAE] px-5 text-sm font-medium text-[#080A0D] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#91A9C2] hover:shadow-[0_8px_24px_rgba(110,142,174,0.25)] active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.02] px-5 text-sm font-medium text-[#C9D5E1] transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#6E8EAE]/60 hover:text-white active:translate-y-0 active:scale-[0.98];
+  }
   .glass {
-    background: rgba(10, 13, 31, 0.58);
-    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-    border: 1px solid rgba(90, 138, 255, 0.12);
-    box-shadow:
-      0 4px 24px rgba(0, 5, 40, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    @apply bg-[#0D1116]/60 backdrop-blur-xl;
   }
-
-  /* Apple-spec navbar glass: rich blur + inner rim highlights */
-  .glass-nav {
-    position: relative;
-    background: rgba(8, 10, 24, 0.68) !important;
-    backdrop-filter: blur(28px) saturate(180%) brightness(0.96) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(0.96) !important;
-    border-bottom: 1px solid rgba(90, 138, 255, 0.22) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.07),
-      inset 0 -1px 0 rgba(90, 138, 255, 0.14),
-      0 8px 40px rgba(0, 4, 40, 0.55) !important;
-    /* Subtle noise grain on top of blur for frosted glass feel */
-    isolation: isolate;
-  }
-
-  /* Frosted glass noise overlay — makes blur visible on dark bg */
-  .glass-nav::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
-  }
-
-  /* Neon bottom accent line under navbar */
-  .glass-nav::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 5%;
-    right: 5%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(90, 138, 255, 0.55) 30%,
-      rgba(155, 127, 255, 0.55) 70%,
-      transparent 100%
-    );
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .glass-strong {
-    background: rgba(7, 10, 24, 0.88);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
-    border: 1px solid rgba(90, 138, 255, 0.18);
-    box-shadow:
-      0 12px 48px rgba(0, 5, 40, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-
-  /* ── Gradient text ── */
   .gradient-text {
-    background: linear-gradient(135deg, #FFFFFF 0%, #C4BBFF 50%, #9B7FFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-cobalt {
-    background: linear-gradient(135deg, #C4D4FF 0%, #7FAAFF 50%, #5A8AFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* ── Glows ── */
-  .glow-cobalt {
-    box-shadow: 0 0 28px rgba(90, 138, 255, 0.45), 0 0 80px rgba(90, 138, 255, 0.16);
-  }
-
-  .glow-violet {
-    box-shadow: 0 0 28px rgba(155, 127, 255, 0.45), 0 0 80px rgba(155, 127, 255, 0.16);
-  }
-
-  /* ── Circuit grid (very faint) ── */
-  .circuit-bg {
-    background-image:
-      linear-gradient(rgba(90, 138, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(90, 138, 255, 0.04) 1px, transparent 1px);
-    background-size: 52px 52px;
-  }
-
-  /* ── Gradient background fill ── */
-  .gradient-bg-vibrant {
-    background: linear-gradient(135deg,
-      rgba(90, 138, 255, 0.08) 0%,
-      rgba(155, 127, 255, 0.10) 100%);
-  }
-
-  /* ── Gradient border ── */
-  .gradient-border-glow {
-    position: relative;
-  }
-  .gradient-border-glow::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg,
-      rgba(90, 138, 255, 0.5),
-      rgba(155, 127, 255, 0.5));
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* ── Utility font aliases ── */
-  .font-mono { font-family: 'JetBrains Mono', monospace; }
-  .font-sans { font-family: 'Inter', sans-serif; }
-  .font-handwriting { font-family: 'Caveat', cursive; }
-  .font-typewriter { font-family: 'JetBrains Mono', monospace; }
-  .font-heading { font-family: 'Inter', sans-serif; }
-  .font-body { font-family: 'JetBrains Mono', monospace; }
-
-  /* ── Ultra-Smooth Continuous Marquee ── */
-  @keyframes marquee {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  .animate-marquee {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-    animation: marquee 32s linear infinite;
-  }
-
-  .animate-marquee:hover {
-    animation-play-state: paused;
+    @apply bg-gradient-to-r from-[#C9D5E1] via-[#91A9C2] to-[#6E8EAE] bg-clip-text text-transparent;
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   PREMIUM CURSOR — Apple-physics magnetic dot + ring
-   No libraries needed — pure CSS + pointer‐events
-───────────────────────────────────────────────────────────────────────────── */
-/* Hide default cursor handled by TargetCursor component */
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   GLOBE SCENE
-───────────────────────────────────────────────────────────────────────────── */
-.globe-scene {
+/* ── Pointer spotlight for cards (React Bits-style): set --mx/--my on mousemove ── */
+.spotlight { isolation: isolate; }
+.spotlight::before {
+  content: "";
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
-  cursor: grab;
-  z-index: 0;
-}
-.globe-scene.is-dragging { cursor: grabbing; }
-.globe-halo, .globe-rotation { position: absolute; inset: 0; pointer-events: none; }
-.globe-canvas { width: 100%; height: 100%; display: block; }
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   ORBITAL RINGS
-───────────────────────────────────────────────────────────────────────────── */
-.orbit-rings {
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(65vw, 620px);
-  height: min(14vw, 120px);
+  z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
-}
-.orbit-rings i {
-  position: absolute;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(120, 160, 255, 0.28);
-  animation: orbit-pulse 4s ease-in-out infinite;
-}
-.orbit-rings i:nth-child(1) { width: 22%; height: 22%; animation-delay: 0s; }
-.orbit-rings i:nth-child(2) { width: 42%; height: 42%; animation-delay: 0.7s; }
-.orbit-rings i:nth-child(3) { width: 62%; height: 62%; animation-delay: 1.4s; }
-.orbit-rings i:nth-child(4) { width: 82%; height: 82%; animation-delay: 2.1s; }
-.orbit-rings i:nth-child(5) { width: 100%; height: 100%; animation-delay: 2.8s; }
-
-@keyframes orbit-pulse {
-  0%, 100% { opacity: 0.18; }
-  50%       { opacity: 0.7; }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   WATER RIPPLES
-───────────────────────────────────────────────────────────────────────────── */
-.water-ripples {
-  position: absolute;
-  bottom: 6%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(70vw, 700px);
-  height: min(8vw, 60px);
-  pointer-events: none;
-}
-.water-ripples i {
-  position: absolute;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(100, 140, 255, 0.22);
-  animation: ripple-expand 6s ease-out infinite;
-  width: 20%; height: 20%;
   opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 142, 174, 0.16), transparent 70%);
 }
-.water-ripples i:nth-child(1) { animation-delay: 0s; }
-.water-ripples i:nth-child(2) { animation-delay: 1s; }
-.water-ripples i:nth-child(3) { animation-delay: 2s; }
-.water-ripples i:nth-child(4) { animation-delay: 3s; }
-.water-ripples i:nth-child(5) { animation-delay: 4s; }
-.water-ripples i:nth-child(6) { animation-delay: 5s; }
+.spotlight:hover::before { opacity: 1; }
 
-@keyframes ripple-expand {
-  0%   { width: 15%; height: 15%; opacity: 0.50; }
-  100% { width: 100%; height: 100%; opacity: 0; }
-}
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   SECTION DIVIDERS
-───────────────────────────────────────────────────────────────────────────── */
-.section-divider         { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
-.section-divider-reverse { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%); }
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   POLAROID BOARD (kept for TeamGrid)
-───────────────────────────────────────────────────────────────────────────── */
-.polaroid-card-shadow {
-  box-shadow:
-    0 14px 32px -4px rgba(0, 0, 0, 0.65),
-    0 4px 10px -2px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-.polaroid-card-shadow-lifted {
-  box-shadow:
-    0 28px 50px -8px rgba(0, 0, 0, 0.85),
-    0 12px 24px -4px rgba(155, 127, 255, 0.30),
-    0 0 0 1.5px rgba(217, 70, 239, 0.45);
+/* ── Faint technical grid overlay (used by Hero and Connect chamber) ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(110, 142, 174, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 142, 174, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   REDUCED MOTION
-───────────────────────────────────────────────────────────────────────────── */
+/* ── Keyboard focus: one consistent, visible ring ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── HUD readout entrance (Connect chamber caption) ── */
+/* transform-only on purpose: if the animation is ever paused (busy WebGL frame,
+   background tab) the caption is still fully readable */
+@keyframes hud-in {
+  from { transform: translateY(6px); }
+  to   { transform: translateY(0); }
+}
+.hud-in { animation: hud-in 0.45s var(--ease-out); }
+
+/* ── Reduced motion: everything rests, nothing stays hidden ── */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

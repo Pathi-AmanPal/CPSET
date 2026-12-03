@@ -4,28 +4,17 @@ import { useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  ArrowDown,
-  ExternalLink,
-  Shield,
-  Users,
-  Calendar,
-  Trophy,
-  Activity,
-  Terminal,
-  Sparkles
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const RotatingEarth = dynamic(() => import("@/components/ui/wireframe-dotted-globe"), {
+const RubiksCube = dynamic(() => import("@/components/ui/rubiks-cube"), {
   ssr: false,
 });
 
-const stats = [
-  { icon: Users,    value: "50+",  label: "Active Members"    },
-  { icon: Shield,   value: "20+",  label: "Research Projects" },
-  { icon: Calendar, value: "3",    label: "Events Conducted"  },
-  { icon: Trophy,   value: "5+",   label: "Achievements"      },
+const metrics = [
+  { value: "06+", label: "Research Domains" },
+  { value: "20+", label: "Events & Workshops" },
+  { value: "500+", label: "Community Members" },
+  { value: "∞", label: "Industry & Academic Collaborations" },
 ];
 
 export default function Hero() {
@@ -42,132 +31,105 @@ export default function Hero() {
     mass: 0.4,
   });
 
-  const globeScale = useTransform(smoothProgress, [0, 1], [1, 0.75]);
-  const globeRotateX = useTransform(smoothProgress, [0, 1], [0, 32]);
-  const globeZ = useTransform(smoothProgress, [0, 1], [0, -280]);
-  const globeOpacity = useTransform(smoothProgress, [0, 0.8, 1], [1, 0.6, 0.1]);
+  const cubeOpacity = useTransform(smoothProgress, [0, 0.7, 1], [1, 0.7, 0.15]);
+  const cubeY = useTransform(smoothProgress, [0, 1], [0, 60]);
 
   return (
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen overflow-hidden flex flex-col justify-between"
-      style={{ perspective: "1200px" }}
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden"
     >
-      {/* ── Ultra-Wide Split Layout: Content Flush Left + Globe Flush Right ── */}
-      <div className="relative z-10 flex-1 flex items-center min-h-screen px-4 sm:px-10 md:px-16 lg:px-20 xl:px-24 pt-24 pb-28">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 xl:gap-36 items-center">
+      {/* ── Subtle grid background ── */}
+      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
 
-          {/* ── LEFT: Text Content (Pushed All The Way Left) ── */}
-          <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left max-w-2xl">
-            {/* CPSET Glowing Logo Emblem */}
-            <motion.div
-              className="mb-6 relative"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <div
-                className="relative w-20 h-20 rounded-full p-1 transition-transform hover:scale-105 duration-300"
-                style={{
-                  background: "radial-gradient(circle, rgba(90,138,255,0.35) 0%, rgba(155,127,255,0.2) 70%, transparent 100%)",
-                  boxShadow: "0 0 30px rgba(90,138,255,0.35), 0 0 10px rgba(155,127,255,0.2)",
-                  border: "1px solid rgba(140,180,255,0.35)",
-                }}
-              >
-                <Image
-                  src="/logo.png"
-                  alt="CPSET Logo"
-                  fill
-                  className="object-contain p-1.5"
-                  priority
-                />
-              </div>
-            </motion.div>
+      {/* ── Vertical side label ── */}
+      <div className="hidden xl:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-4 z-20 pointer-events-none">
+        {["RESEARCH", "PRIVACY", "SECURITY", "EMERGING TECHNOLOGY"].map((label) => (
+          <span
+            key={label}
+            className="text-[10px] font-mono text-[#6F7882] tracking-[0.2em] writing-mode-vertical"
+            style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+          >
+            {label}
+          </span>
+        ))}
+      </div>
 
-            {/* Fixed Main Headline — Dialogue 1 */}
-            <motion.h1
-              className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] text-white tracking-tight leading-[1.12] mb-6 drop-shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              Centre for Privacy and Security in Emerging Technologies
-            </motion.h1>
+      {/* ── Main hero content ── */}
+      <div className="relative z-10 flex-1 flex items-center min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-24 pb-20">
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
 
-            {/* Motto Line */}
+          {/* ── LEFT: Editorial Text ── */}
+          <div className="lg:col-span-6 flex flex-col items-start text-left max-w-xl lg:max-w-none">
+
+            {/* Institutional eyebrow */}
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              className="text-[11px] font-mono text-[#6F7882] tracking-[0.15em] uppercase mb-6"
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mb-5 flex items-center gap-2 text-cyan-300 font-mono text-xs sm:text-sm md:text-base font-semibold tracking-wide"
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
-              <span>Securing Privacy. Empowering Innovation. Protecting the Future.</span>
+              Chandigarh University / Centre of Excellence
             </motion.p>
 
-            {/* Dialogue 3 & Expanded Description Paragraph */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
+            {/* Main heading */}
+            <motion.h1
+              className="font-semibold text-[#F2F4F5] text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] leading-[1.1] tracking-tight mb-6"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="max-w-xl text-slate-300 font-sans text-sm sm:text-base mb-8 leading-relaxed space-y-2"
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <p className="font-semibold text-purple-200 font-mono text-sm sm:text-base">
-                Chandigarh University&apos;s Cybersecurity Centre of Excellence
-              </p>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                A specialized academic & research hub dedicated to pioneering zero-knowledge proofs, network forensics, steganography, AI security, cloud privacy engineering, and empowering the next generation of cybersecurity leaders.
-              </p>
-            </motion.div>
+              Centre for Privacy
+              <br />
+              and Security in
+              <br />
+              <span className="text-[#6E8EAE]">Emerging Technologies</span>
+            </motion.h1>
 
-            {/* Action Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row items-start gap-4"
+            {/* Description */}
+            <motion.p
+              className="text-[#A5ADB6] text-base sm:text-lg leading-relaxed mb-8 max-w-lg"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.35 }}
             >
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSckwxVufiIBCV6XN49KGx4swbWrI-8dnzZ4y04c-1ifAReD2w/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl text-white font-mono text-sm font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_30px_rgba(90,138,255,0.45)]"
-                style={{
-                  background: "linear-gradient(135deg, #3B6ADB 0%, #7C5FE0 100%)",
-                  border: "1px solid rgba(255,255,255,0.2)",
-                }}
+              Advancing research, education and collaboration in privacy,
+              cybersecurity and emerging technologies.
+            </motion.p>
+
+            {/* Buttons */}
+            <motion.div
+              className="flex flex-wrap items-center gap-3"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+            >
+              <Link
+                href="/objectives"
+                className="btn-primary"
               >
-                <span>./join --cpset</span>
-                <ExternalLink className="w-4 h-4 text-cyan-200" />
-              </a>
-
+                Explore Research
+                <ArrowRight className="w-4 h-4" />
+              </Link>
               <Link
                 href="/vision-mission"
-                className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-mono text-sm font-medium text-slate-200 bg-white/5 border border-white/15 hover:bg-white/10 hover:border-white/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
+                className="btn-secondary"
               >
-                <Terminal className="w-4 h-4 text-cyan-400" />
-                <span>Explore Matrix</span>
-                <ArrowDown className="w-4 h-4 text-slate-400" />
+                About CPSET
               </Link>
             </motion.div>
           </div>
 
-          {/* ── RIGHT: Globe (Medium Balanced Size) ── */}
+          {/* ── RIGHT: Rubik's Cube ── */}
           <motion.div
-            style={{
-              scale: globeScale,
-              rotateX: globeRotateX,
-              z: globeZ,
-              opacity: globeOpacity,
-              transformStyle: "preserve-3d",
-            }}
-            className="lg:col-span-6 xl:col-span-6 relative flex items-center justify-center lg:justify-end"
+            style={{ opacity: cubeOpacity, y: cubeY }}
+            className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
           >
-            <div className="w-full max-w-[500px] sm:max-w-[560px] lg:max-w-[600px] aspect-square flex items-center justify-center">
-              <RotatingEarth
-                width={600}
-                height={600}
+            <div className="w-full max-w-[560px] sm:max-w-[620px] lg:max-w-[680px] aspect-square flex items-center justify-center">
+              <RubiksCube
+                width={680}
+                height={680}
                 className="w-full h-full"
               />
             </div>
@@ -175,27 +137,20 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── Bottom Metrics Ticker Bar ── */}
-      <div className="relative z-20 py-5 px-4 sm:px-10 bg-black/50 border-t border-[#5A8AFF]/15 backdrop-blur-md">
-        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {stats.map((st) => {
-            const Icon = st.icon;
-            return (
-              <div key={st.label} className="flex items-center justify-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#5A8AFF]/10 border border-[#5A8AFF]/30 flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5 text-cyan-400" />
-                </div>
-                <div className="text-left">
-                  <div className="font-heading font-extrabold text-xl sm:text-2xl text-white">
-                    {st.value}
-                  </div>
-                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                    {st.label}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+      {/* ── Bottom metrics strip: 2×2 on phones, one even row from md ── */}
+      <div className="relative z-20 border-t border-[#28313B]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4 px-4 sm:px-8 lg:px-16 xl:px-20">
+          {metrics.map((m, i) => (
+            <div
+              key={m.label}
+              className={`border-[#28313B] py-5 pr-4 ${i % 2 === 1 ? "border-l pl-5 md:pl-8" : ""} ${
+                i > 0 ? "md:border-l md:pl-8" : ""
+              } ${i >= 2 ? "border-t md:border-t-0" : ""}`}
+            >
+              <p className="text-xl font-semibold tracking-tight text-[#F2F4F5] sm:text-2xl">{m.value}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#6F7882]">{m.label}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

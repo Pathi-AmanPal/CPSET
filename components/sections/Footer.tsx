@@ -1,147 +1,133 @@
-import Link from "next/link";
 import Image from "next/image";
-import { Shield, Terminal, Activity, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 const quickLinks = [
+  { href: "/", label: "Home" },
   { href: "/vision-mission", label: "Vision & Mission" },
   { href: "/objectives", label: "Objectives" },
   { href: "/team", label: "Team" },
   { href: "/events", label: "Events" },
-  { href: "/achievements", label: "Achievements" },
   { href: "/connect", label: "Connect" },
+];
+
+const researchLinks = [
+  { label: "Quantum Computing" },
+  { label: "Blockchain & Web3" },
+  { label: "IoT Security" },
+  { label: "Cloud Security" },
+  { label: "AI Security" },
+  { label: "Cybersecurity & Zero Trust" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative mt-20 border-t border-[#5A8AFF]/20 bg-black/40 backdrop-blur-md text-slate-300 font-mono overflow-hidden">
+    <footer className="border-t border-[#28313B]/70 bg-[#080A0D]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-
-      {/* Operational Node Status Header Bar */}
-      <div className="border-b border-[#5A8AFF]/15 bg-black/40 px-4 sm:px-8 py-2.5 text-[11px] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-2 text-emerald-400 font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            CPSET CORE NODE: ONLINE
-          </span>
-          <span className="text-slate-600">|</span>
-          <span className="text-slate-400">LATENCY: 12ms</span>
-          <span className="text-slate-600 hidden sm:inline">|</span>
-          <span className="text-cyan-300/80 hidden sm:inline">ENCRYPTION: AES-256-GCM</span>
-        </div>
-        <div className="text-slate-500 text-[10px]">
-          CENTRE FOR PRIVACY & SECURITY IN EMERGING TECHNOLOGIES
-        </div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          
-          {/* Brand Column (5 cols) */}
-          <div className="md:col-span-5 flex flex-col justify-between">
-            <div>
-              <Link href="/" className="flex items-center gap-3 mb-4 group w-fit">
-                <div className="relative w-10 h-10 rounded-full bg-[#5A8AFF]/15 border border-[#5A8AFF]/30 p-1 flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <Image
-                    src="/logo.png"
-                    alt="CPSET Logo"
-                    width={32}
-                    height={32}
-                    className="object-contain"
-                  />
-                </div>
-                <div>
-                  <span className="font-heading font-extrabold text-white text-xl tracking-tight block">
-                    CPSET
-                  </span>
-                  <span className="text-[10px] text-cyan-400 tracking-wider">
-                    CHANDIGARH UNIVERSITY
-                  </span>
-                </div>
-              </Link>
-              <p className="text-slate-400 font-sans text-sm leading-relaxed max-w-sm">
-                A specialized Centre of Excellence dedicated to advancing cyber research, privacy-preserving cryptography, steganography, and emerging threat intelligence.
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-md bg-[#5A8AFF]/10 border border-[#5A8AFF]/20 text-cyan-300 text-xs font-mono">
-                node_id // cpset-cu-01
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <Link href="/" className="flex items-center gap-2.5 mb-2.5 group w-fit">
+              <div className="relative w-8 h-8 shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="CPSET Logo"
+                  width={32}
+                  height={32}
+                  className="object-contain"
+                />
+              </div>
+              <span className="text-[#F2F4F5] font-semibold text-base tracking-tight">
+                CPSET
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-[#9B7FFF]/10 border border-[#9B7FFF]/20 text-violet-300 text-xs font-mono">
-                v2.5.0
-              </span>
-            </div>
+            </Link>
+
+            <p className="text-[#6F7882] text-[10px] font-mono uppercase tracking-widest mb-1.5">
+              Centre for Privacy &amp; Security in Emerging Technologies
+            </p>
+            <p className="text-[#A5ADB6] text-xs leading-relaxed max-w-sm mb-3">
+              Advancing research, education and collaboration in privacy, cybersecurity and emerging technologies at Chandigarh University.
+            </p>
+            <p className="text-[#6F7882] text-[11px] font-mono tracking-wide">
+              Chandigarh University, Mohali, Punjab 140413, India
+            </p>
           </div>
 
-          {/* Quick Links Column (3 cols) */}
-          <div className="md:col-span-3 font-sans">
-            <h4 className="font-mono text-cyan-300 text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-              Portal Navigation
+          {/* Quick Links */}
+          <div className="md:col-span-3">
+            <h4 className="text-[#F2F4F5] font-semibold text-xs tracking-wider uppercase font-mono mb-2.5 text-slate-300">
+              Quick Links
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 group"
+                    className="text-[#A5ADB6] text-xs hover:text-[#F2F4F5] transition-colors"
                   >
-                    <span className="text-[#5A8AFF] opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xs">&gt;</span>
-                    <span>{link.label}</span>
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Pillars Column (4 cols) */}
-          <div className="md:col-span-4 font-sans">
-            <h4 className="font-mono text-violet-300 text-xs uppercase tracking-wider mb-4 flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-violet-400" />
-              Core Research Pillars
+          {/* Research Domains & Contact */}
+          <div className="md:col-span-4">
+            <h4 className="text-[#F2F4F5] font-semibold text-xs tracking-wider uppercase font-mono mb-2.5 text-slate-300">
+              Research Domains
             </h4>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {[
-                "Cryptography",
-                "Steganography",
-                "Network Forensics",
-                "Privacy Preserving AI",
-                "Zero Trust",
-                "Quantum Security"
-              ].map((pill) => (
-                <span
-                  key={pill}
-                  className="text-xs font-mono px-3 py-1 rounded-lg bg-[#5A8AFF]/10 text-cyan-300 border border-[#5A8AFF]/20 hover:border-[#5A8AFF]/50 transition-colors"
-                >
-                  #{pill}
+            <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+              {researchLinks.map((link) => (
+                <span key={link.label} className="text-[#A5ADB6] text-xs">
+                  {link.label}
                 </span>
               ))}
             </div>
 
-            <div className="p-4 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-slate-400 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-400" />
-                <span>Admin Portal</span>
-              </div>
-              <Link
-                href="/admin/login"
-                className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 hover:underline"
+            <div className="mt-4 pt-3 border-t border-[#28313B]/50 flex items-center gap-2">
+              <span className="text-slate-400 text-xs font-mono">Contact:</span>
+              <a
+                href="mailto:cpset@cumail.in"
+                className="text-[#6E8EAE] text-xs hover:text-[#91A9C2] transition-colors font-mono"
               >
-                Access <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+                cpset@cumail.in
+              </a>
             </div>
           </div>
-
         </div>
 
-        {/* Footer Bottom Line */}
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
-          <p>
+        {/* Bottom Bar */}
+        <div className="mt-6 pt-4 border-t border-[#28313B]/60 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <p className="text-[#6F7882] text-[11px]">
             © {new Date().getFullYear()} CPSET — Chandigarh University. All rights reserved.
           </p>
-          <p className="text-cyan-400/80">
-            PRIVACY // SECURITY // INNOVATION // TRUST
-          </p>
+          <div className="flex items-center gap-5">
+            <a
+              href="https://www.linkedin.com/company/cyphoria-women-in-cybersecurity-wicys-%E2%80%93-chandigarh-university-student-chapter/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#6F7882] text-[11px] hover:text-[#A5ADB6] transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://www.instagram.com/cpset_ait/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#6F7882] text-[11px] hover:text-[#A5ADB6] transition-colors"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSckwxVufiIBCV6XN49KGx4swbWrI-8dnzZ4y04c-1ifAReD2w/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#6F7882] text-[11px] hover:text-[#A5ADB6] transition-colors"
+            >
+              Membership
+            </a>
+          </div>
         </div>
       </div>
     </footer>

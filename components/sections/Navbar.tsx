@@ -1,39 +1,27 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Home,
-  Compass,
-  Target,
-  Users,
-  Calendar,
-  Trophy,
-  Mail,
-  Search,
-  Menu,
-  X,
-  ExternalLink
-} from "lucide-react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Search, Menu, X, ArrowRight } from "lucide-react";
 import CommandPaletteModal from "@/components/ui/CommandPaletteModal";
 
 const navItems = [
-  { href: "/", label: "Home", shortLabel: "Home", icon: Home },
-  { href: "/vision-mission", label: "Vision & Mission", shortLabel: "Vision", icon: Compass },
-  { href: "/objectives", label: "Objectives", shortLabel: "Objectives", icon: Target },
-  { href: "/team", label: "Team", shortLabel: "Team", icon: Users },
-  { href: "/events", label: "Events", shortLabel: "Events", icon: Calendar },
-  { href: "/achievements", label: "Achievements", shortLabel: "Honors", icon: Trophy },
-  { href: "/connect", label: "Connect", shortLabel: "Connect", icon: Mail },
+  { href: "/", label: "Home" },
+  { href: "/vision-mission", label: "Vision & Mission" },
+  { href: "/objectives", label: "Objectives" },
+  { href: "/team", label: "Team" },
+  { href: "/events", label: "Events" },
+  { href: "/connect", label: "Connect" },
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -46,172 +34,173 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 20);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
       <CommandPaletteModal isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
 
-      {/* ── Docking Style Floating Glassmorphism Navbar ── */}
-      <header className="fixed top-3 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-full max-w-7xl px-3 sm:px-6 pointer-events-none flex justify-center">
-        <nav
-          className="pointer-events-auto flex items-center justify-between gap-1.5 sm:gap-3 px-3 sm:px-5 py-2 rounded-full bg-[#06091e]/85 border border-[#5A8AFF]/30 backdrop-blur-2xl shadow-[0_12px_45px_rgba(0,5,30,0.85)] w-auto max-w-full"
-        >
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group mr-0.5">
-            <div
-              className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 group-hover:scale-105 transition-transform duration-200 rounded-full p-0.5"
-              style={{
-                background: "radial-gradient(circle, rgba(120,160,255,0.45) 0%, rgba(150,100,255,0.3) 60%, transparent 100%)",
-                boxShadow: "0 0 15px rgba(90,138,255,0.5)",
-                border: "1px solid rgba(140,180,255,0.4)",
+      {/* ── Institutional Fixed Header ── */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#0D1116]/95 backdrop-blur-sm border-b border-[#28313B]"
+            : "bg-transparent border-b border-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-[72px]">
+
+            {/* ── Left: Logo + Institution ── */}
+            <Link
+              href="/"
+              onClick={(e) => {
+                if (pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
+              className="flex items-center gap-3 shrink-0 group cursor-pointer"
             >
-              <Image
-                src="/logo.png"
-                alt="CPSET Logo"
-                fill
-                className="object-contain p-0.5"
-                priority
-              />
-            </div>
-            <div className="hidden min-[480px]:block text-left pr-1">
-              <span className="font-heading font-extrabold text-xs sm:text-sm text-white tracking-wide block leading-none">
-                CPSET
-              </span>
-              <span className="text-[9px] font-mono text-cyan-300/80 tracking-widest block mt-0.5 uppercase">
-                COE PRIVACY & SECURITY
-              </span>
-            </div>
-          </Link>
+              <div className="relative w-9 h-9 shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="CPSET Logo"
+                  fill
+                  sizes="40px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="hidden sm:block">
+                <span className="block text-[#F2F4F5] font-semibold text-sm leading-tight tracking-tight">
+                  CPSET
+                </span>
+                <span className="block text-[#6F7882] text-[10px] leading-tight mt-0.5">
+                  Chandigarh University
+                </span>
+              </div>
+            </Link>
 
-          <div className="h-5 w-px bg-white/10 shrink-0 hidden md:block" />
-
-          {/* Desktop & Tablet Nav Items — Responsive docking items with jumping hover */}
-          <div className="hidden md:flex items-center gap-0.5 sm:gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname === item.href;
-
-              return (
-                <motion.div
-                  key={item.href}
-                  whileHover={{
-                    y: -5,
-                    scale: 1.08,
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ duration: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="relative"
-                >
-                  <Link
-                    href={item.href}
-                    className={`relative z-10 flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-xs font-mono transition-colors duration-150 select-none whitespace-nowrap ${
-                      isActive
-                        ? "text-cyan-200 font-semibold"
-                        : "text-slate-300 hover:text-white"
-                    }`}
-                  >
-                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-cyan-400" : "text-slate-400 group-hover:text-cyan-300"}`} />
-                    <span className="hidden lg:inline">{item.label}</span>
-                    <span className="inline lg:hidden">{item.shortLabel}</span>
-                  </Link>
-
-                  {/* Active Indicator Glow Pill */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeDockPill"
-                      className="absolute inset-0 bg-gradient-to-r from-[#5A8AFF]/25 to-[#9B7FFF]/25 border border-[#5A8AFF]/45 rounded-full z-0 shadow-[0_0_18px_rgba(90,138,255,0.4)]"
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="h-5 w-px bg-white/10 shrink-0" />
-
-          {/* Right Action Items */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Command Palette Trigger */}
-            <motion.button
-              whileHover={{ y: -3, scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              onClick={() => setCmdOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-full bg-white/5 border border-white/15 text-slate-300 hover:text-white text-xs font-mono transition-colors"
-              title="Search (Ctrl+K)"
-            >
-              <Search className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-              <span className="hidden xl:inline text-[11px] text-slate-300">Search</span>
-              <kbd className="hidden xl:inline-block px-1.5 py-0.5 text-[9px] bg-white/10 rounded border border-white/10 text-cyan-300 font-mono">
-                ⌘K
-              </kbd>
-            </motion.button>
-
-            {/* Join CTA */}
-            <motion.a
-              whileHover={{ y: -3, scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              href="https://docs.google.com/forms/d/e/1FAIpQLSckwxVufiIBCV6XN49KGx4swbWrI-8dnzZ4y04c-1ifAReD2w/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full text-white text-xs font-mono font-semibold shadow-[0_0_20px_rgba(90,138,255,0.4)] border border-cyan-400/40"
-              style={{
-                background: "linear-gradient(135deg, #3B6ADB 0%, #7C5FE0 100%)",
-              }}
-            >
-              <span>./join</span>
-              <ExternalLink className="w-3 h-3 text-cyan-200 shrink-0" />
-            </motion.a>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-full bg-white/5 border border-white/15 text-slate-200 hover:text-white transition-colors"
-              aria-label="Toggle Navigation"
-            >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </nav>
-      </header>
-
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -15, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.96 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="fixed top-16 sm:top-20 left-4 right-4 z-40 p-4 sm:p-5 rounded-3xl bg-[#06091e]/95 border border-[#5A8AFF]/35 backdrop-blur-2xl shadow-2xl md:hidden"
-          >
-            <div className="flex flex-col gap-1.5">
+            {/* ── Center: Navigation Links ── */}
+            <nav className="hidden lg:flex items-center gap-1">
               {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
-
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname === item.href || pathname.startsWith(item.href + "/");
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs sm:text-sm font-mono transition-colors ${
+                    onClick={(e) => {
+                      if (item.href === "/" && pathname === "/") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
+                    className={`px-3 py-2 text-[13px] font-medium rounded transition-colors duration-150 cursor-pointer ${
                       isActive
-                        ? "bg-[#5A8AFF]/20 border border-[#5A8AFF]/40 text-cyan-200 font-semibold"
-                        : "text-slate-300 hover:bg-white/5 hover:text-white"
+                        ? "text-[#F2F4F5] bg-[#121820]"
+                        : "text-[#A5ADB6] hover:text-[#F2F4F5] hover:bg-[#121820]/50"
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? "text-cyan-400" : "text-slate-400"}`} />
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 );
               })}
+            </nav>
+
+            {/* ── Right: Search + Join ── */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setCmdOpen(true)}
+                className="p-2 text-[#6F7882] hover:text-[#A5ADB6] transition-colors"
+                aria-label="Search"
+              >
+                <Search className="w-[18px] h-[18px]" />
+              </button>
+
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSckwxVufiIBCV6XN49KGx4swbWrI-8dnzZ4y04c-1ifAReD2w/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#6E8EAE] text-[#080A0D] text-[13px] font-semibold rounded transition-colors hover:bg-[#91A9C2]"
+              >
+                Join CPSET
+              </a>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="lg:hidden p-2 text-[#A5ADB6] hover:text-[#F2F4F5] transition-colors"
+                aria-label="Toggle menu"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+
+        {/* ── Mobile Drawer ── */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden overflow-hidden bg-[#0D1116] border-t border-[#28313B]"
+            >
+              <nav className="px-4 py-4 space-y-1">
+                {navItems.map((item) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname === item.href || pathname.startsWith(item.href + "/");
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={(e) => {
+                        if (item.href === "/" && pathname === "/") {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }
+                        setMobileOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-4 py-3 rounded text-sm font-medium transition-colors ${
+                        isActive
+                          ? "text-[#F2F4F5] bg-[#121820]"
+                          : "text-[#A5ADB6] hover:text-[#F2F4F5] hover:bg-[#121820]/50"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="w-4 h-4 text-[#6F7882]" />
+                    </Link>
+                  );
+                })}
+                <div className="pt-3 border-t border-[#28313B]">
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSckwxVufiIBCV6XN49KGx4swbWrI-8dnzZ4y04c-1ifAReD2w/viewform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-center px-4 py-3 bg-[#6E8EAE] text-[#080A0D] text-sm font-semibold rounded transition-colors hover:bg-[#91A9C2]"
+                  >
+                    Join CPSET
+                  </a>
+                </div>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

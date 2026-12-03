@@ -2,9 +2,11 @@ import type {
   TeamMember,
   Event,
   Achievement,
+  Department,
   TeamInput,
   EventInput,
   AchievementInput,
+  DepartmentInput,
   LoginInput,
 } from "@/lib/types";
 
@@ -116,6 +118,27 @@ export const updateAchievement = (id: string, data: AchievementInput) =>
 
 export const deleteAchievement = (id: string) =>
   api<void>(`/api/achievements/${id}`, { method: "DELETE" });
+
+// ── Departments ───────────────────────────────────────
+
+export const fetchDepartments = () => api<Department[]>("/api/departments");
+
+export const createDepartmentFetcher = (data: DepartmentInput) =>
+  api<Department>("/api/departments", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+export const updateDepartmentFetcher = (id: string, data: DepartmentInput) =>
+  api<Department>(`/api/departments/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+export const deleteDepartmentFetcher = (id: string) =>
+  api<void>(`/api/departments/${id}`, { method: "DELETE" });
 
 // ── Auth ──────────────────────────────────────────────
 

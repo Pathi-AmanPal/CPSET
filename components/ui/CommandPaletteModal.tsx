@@ -19,6 +19,13 @@ interface CommandItem {
   badge?: string;
 }
 
+function scrollToSection(sectionId: string) {
+  const el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 export default function CommandPaletteModal({ isOpen, onClose }: CommandPaletteModalProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -36,7 +43,7 @@ export default function CommandPaletteModal({ isOpen, onClose }: CommandPaletteM
     {
       id: "vision-mission",
       title: "Vision & Mission Statement",
-      category: "Sections",
+      category: "Navigation",
       icon: <Terminal className="w-4 h-4 text-violet-400" />,
       action: () => { router.push("/vision-mission"); onClose(); },
       badge: "Page"
@@ -44,7 +51,7 @@ export default function CommandPaletteModal({ isOpen, onClose }: CommandPaletteM
     {
       id: "objectives",
       title: "Research Objectives & Domains",
-      category: "Sections",
+      category: "Navigation",
       icon: <Terminal className="w-4 h-4 text-blue-400" />,
       action: () => { router.push("/objectives"); onClose(); },
       badge: "Page"
@@ -52,7 +59,7 @@ export default function CommandPaletteModal({ isOpen, onClose }: CommandPaletteM
     {
       id: "team",
       title: "Investigation Room & Core Team",
-      category: "Sections",
+      category: "Navigation",
       icon: <Users className="w-4 h-4 text-amber-400" />,
       action: () => { router.push("/team"); onClose(); },
       badge: "Page"
@@ -60,24 +67,16 @@ export default function CommandPaletteModal({ isOpen, onClose }: CommandPaletteM
     {
       id: "events",
       title: "Events & Steganography Workshop",
-      category: "Sections",
+      category: "Navigation",
       icon: <Calendar className="w-4 h-4 text-emerald-400" />,
       action: () => { router.push("/events"); onClose(); },
       badge: "Page"
     },
     {
-      id: "achievements",
-      title: "CPSET Achievements & Honors",
-      category: "Sections",
-      icon: <Award className="w-4 h-4 text-yellow-400" />,
-      action: () => { router.push("/achievements"); onClose(); },
-      badge: "Page"
-    },
-    {
       id: "connect",
       title: "Connect & Cyber Terminal",
-      category: "Sections",
-      icon: <Mail className="w-4 h-4 text-rose-400" />,
+      category: "Navigation",
+      icon: <Mail className="w-4 h-4 text-cyan-400" />,
       action: () => { router.push("/connect"); onClose(); },
       badge: "Page"
     },

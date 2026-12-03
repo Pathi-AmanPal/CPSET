@@ -1,11 +1,34 @@
 // Types mirroring the Prisma schema's public-facing selects
 
+export interface Department {
+  id: string;
+  key: string;
+  name: string;
+  colorToken: string | null;
+  order: number;
+  members?: TeamMember[];
+}
+
+export interface DepartmentInput {
+  key: string;
+  name: string;
+  colorToken?: string | null;
+  order?: number;
+}
+
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   bio: string;
   imageUrl: string | null;
+  quote: string | null;
+  rollNumber: string | null;
+  memberCode: string | null;
+  isLead: boolean;
+  order: number;
+  departmentId: string | null;
+  department?: Department | null;
 }
 
 export interface Event {
@@ -32,6 +55,12 @@ export interface TeamInput {
   role: string;
   bio: string;
   imageUrl?: string | null;
+  quote?: string | null;
+  rollNumber?: string | null;
+  memberCode?: string | null;
+  isLead?: boolean;
+  order?: number;
+  departmentId?: string | null;
 }
 
 export interface EventInput {
