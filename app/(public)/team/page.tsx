@@ -20,7 +20,8 @@ function useCardWidth() {
       const vh = window.innerHeight;
       // Fit the card height into the viewport on desktop, into the width on phones.
       const byHeight = Math.floor((vh - 330) / CARD_RATIO);
-      setW(Math.max(190, Math.min(vw < 640 ? 230 : 300, byHeight, vw - 120)));
+      const maxMobile = vw < 640 ? Math.min(240, vw - 88) : 300;
+      setW(Math.max(185, Math.min(maxMobile, byHeight, vw - 88)));
     };
     update();
     window.addEventListener("resize", update);
@@ -137,29 +138,53 @@ export default function TeamPage() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-16 pt-24 text-white sm:px-6 lg:px-8">
-        <header className="mb-2 lg:mb-0">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-12 pt-20 text-white sm:px-6 sm:pt-24 sm:pb-16 lg:px-8">
+        <header className="mb-4 lg:mb-0">
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#6E8EAE]">CPSET · People</p>
-          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">The Team</h1>
+          <h1 className="mt-1.5 font-heading text-2xl font-extrabold tracking-tight sm:mt-2 sm:text-4xl">The Team</h1>
         </header>
 
+        {/* Mobile horizontal pill selector (replaces tall OptionWheel on < lg screens) */}
+        <nav
+          aria-label="Team groups"
+          className="mb-5 flex gap-2 overflow-x-auto pb-2 lg:hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {TEAM_GROUPS.map((g, i) => {
+            const active = i === index;
+            return (
+              <button
+                key={g.key}
+                type="button"
+                onClick={() => setIndex(i)}
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                  active
+                    ? "border-[#6E8EAE] bg-[#6E8EAE]/20 text-[#F2F4F5]"
+                    : "border-[#28313B] bg-[#0D1116]/70 text-[#A5ADB6] hover:border-[#6E8EAE]/50 hover:text-white"
+                }`}
+              >
+                {g.label}
+              </button>
+            );
+          })}
+        </nav>
+
         <div className="grid flex-1 grid-cols-1 content-start items-start gap-4 lg:content-center lg:items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-          {/* Wheel */}
-          <section aria-label="Team groups" className="relative h-[220px] lg:h-[min(72vh,640px)]">
-            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-px bg-gradient-to-b from-transparent via-[#28313B] to-transparent lg:block" />
+          {/* Desktop Wheel */}
+          <section aria-label="Team groups" className="relative hidden h-[min(72vh,640px)] lg:block">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-[#28313B] to-transparent" />
             {ready && <OptionWheel
               items={labels}
               defaultSelected={index}
               onChange={(i) => setIndex(i)}
               side="left"
-              fontSize={isDesktop ? 1.9 : 1.25}
-              spacing={isDesktop ? 1.7 : 1.6}
-              curve={isDesktop ? 0.9 : 0.6}
-              tilt={isDesktop ? 0.7 : 0.4}
+              fontSize={1.9}
+              spacing={1.7}
+              curve={0.9}
+              tilt={0.7}
               blur={2}
               fade={0.38}
               minOpacity={0.12}
-              inset={isDesktop ? 28 : 12}
+              inset={28}
               loop={false}
               draggable
               textColor="#6F7882"
@@ -169,26 +194,26 @@ export default function TeamPage() {
 
           {/* Cards */}
           <section aria-live="polite" className="flex flex-col items-center">
-            <div className="mb-4 text-center lg:mb-6">
+            <div className="mb-3 text-center lg:mb-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#91A9C2]">
                 {group.cards.length} {group.cards.length === 1 ? "member" : "members"}
                 {group.noCard?.length ? ` · +${group.noCard.length} without ID card` : ""}
               </p>
-              <h2 className="mt-1 font-heading text-2xl font-bold sm:text-3xl">{group.label}</h2>
-              <p className="mx-auto mt-1 max-w-md text-sm text-[#A5ADB6]">{group.blurb}</p>
+              <h2 className="mt-1 font-heading text-xl font-bold sm:text-3xl">{group.label}</h2>
+              <p className="mx-auto mt-1 max-w-md text-xs sm:text-sm text-[#A5ADB6]">{group.blurb}</p>
             </div>
 
             {many ? (
-              <div className="w-full" style={{ height: cardH + 110 }}>
+              <div className="w-full" style={{ height: cardH + (isDesktop ? 110 : 72) }}>
                 <CardSwap
                   key={group.key}
                   width={cardW}
                   height={cardH}
-                  cardDistance={Math.round(cardW * 0.16 * 1.05)}
-                  verticalDistance={Math.round(cardW * 0.14 * 1.05)}
-                  depth={80}
-                  skewAmount={4}
-                  visibleCards={Math.min(4, group.cards.length)}
+                  cardDistance={Math.round(cardW * (isDesktop ? 0.16 * 1.05 : 0.08))}
+                  verticalDistance={Math.round(cardW * (isDesktop ? 0.14 * 1.05 : 0.08))}
+                  depth={isDesktop ? 80 : 48}
+                  skewAmount={isDesktop ? 4 : 2}
+                  visibleCards={Math.min(isDesktop ? 4 : 3, group.cards.length)}
                   autoplay
                   delay={4500}
                   pauseOnHover

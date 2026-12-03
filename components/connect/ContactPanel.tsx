@@ -44,7 +44,7 @@ const routes = [
 const channels = [
   { label: "Email", value: CPSET_EMAIL, href: `mailto:${CPSET_EMAIL}`, icon: Mail, external: false },
   { label: "Instagram", value: "@cpset_ait", href: CPSET_LINKS.instagram, icon: Instagram, external: true },
-  { label: "LinkedIn", value: "Cyphoria Chapter", href: CPSET_LINKS.linkedin, icon: Linkedin, external: true },
+  { label: "LinkedIn", value: "CPSET", href: CPSET_LINKS.linkedin, icon: Linkedin, external: true },
 ];
 
 const rise: Variants = {

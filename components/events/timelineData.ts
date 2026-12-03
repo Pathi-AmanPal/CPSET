@@ -73,17 +73,4 @@ export const INITIAL_TIMELINE_EVENTS: TimelineEvent[] = [
     tag: 'VAC Workshop',
     organizers: ['CPSET', 'Chandigarh University', 'Apex Institute of Technology', 'MHA I4C', 'CISCO'],
   },
-  {
-    id: 'evt-cyber-awards',
-    title: 'Cyber Summit & Awards',
-    date: 'Nov 14, 2026',
-    time: '03:00 PM – 06:00 PM IST',
-    posterUrl: '/images/a_high_tech_futuristic_cyber_security_themed_1_1.png',
-    shortDescription: 'CTF Grand Finale Awards, EC-Council certs & 2027 fellowship grants.',
-    fullDescription: 'Annual CPSET Celebration recognizing top defensive and offensive teams from the Attack & Defense CTF.\n\nFeaturing certificate distributions from EC-Council, OWASP, and CISCO, alongside the announcement of CPSET 2027 student research fellowships in post-quantum cryptography and cloud defense automation.',
-    venue: 'University Convention Hall & Discord Arena',
-    placement: 'below',
-    tag: 'Summit & Awards',
-    organizers: ['CPSET', 'Chandigarh University', 'OWASP', 'EC-Council'],
-  },
 ];

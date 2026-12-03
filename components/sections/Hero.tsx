@@ -57,15 +57,15 @@ export default function Hero() {
       </div>
 
       {/* ── Main hero content ── */}
-      <div className="relative z-10 flex-1 flex items-center min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-24 pb-20">
-        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+      <div className="relative z-10 flex-1 flex items-center lg:min-h-screen px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pb-20">
+        <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 xl:gap-16 items-center">
 
           {/* ── LEFT: Editorial Text ── */}
           <div className="lg:col-span-6 flex flex-col items-start text-left max-w-xl lg:max-w-none">
 
             {/* Institutional eyebrow */}
             <motion.p
-              className="text-[11px] font-mono text-[#6F7882] tracking-[0.15em] uppercase mb-6"
+              className="text-[10px] sm:text-[11px] font-mono text-[#6F7882] tracking-[0.15em] uppercase mb-3 sm:mb-6"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -75,7 +75,7 @@ export default function Hero() {
 
             {/* Main heading */}
             <motion.h1
-              className="font-semibold text-[#F2F4F5] text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] leading-[1.1] tracking-tight mb-6"
+              className="font-semibold text-[#F2F4F5] text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] leading-[1.1] tracking-tight mb-4 sm:mb-6"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -89,7 +89,7 @@ export default function Hero() {
 
             {/* Description */}
             <motion.p
-              className="text-[#A5ADB6] text-base sm:text-lg leading-relaxed mb-8 max-w-lg"
+              className="text-[#A5ADB6] text-sm sm:text-lg leading-relaxed mb-6 sm:mb-8 max-w-lg"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
@@ -126,7 +126,7 @@ export default function Hero() {
             style={{ opacity: cubeOpacity, y: cubeY }}
             className="lg:col-span-6 relative flex items-center justify-center lg:justify-end"
           >
-            <div className="w-full max-w-[560px] sm:max-w-[620px] lg:max-w-[680px] aspect-square flex items-center justify-center">
+            <div className="w-full max-w-[320px] sm:max-w-[460px] lg:max-w-[680px] aspect-square flex items-center justify-center">
               <RubiksCube
                 width={680}
                 height={680}

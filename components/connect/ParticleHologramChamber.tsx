@@ -94,9 +94,9 @@ const CHANNELS: ChannelConfig[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    sublabel: "CPSET Cyphoria Chapter & Research Publications",
+    sublabel: "CPSET & Research Publications",
     tag: "Chapter Node // 02",
-    handle: "CPSET Cyphoria Chapter",
+    handle: "CPSET",
     url: CPSET_LINKS.linkedin,
     themeColor: "#6E8EAE", // CPSET Primary Signature Accent (Steel Blue)
   },

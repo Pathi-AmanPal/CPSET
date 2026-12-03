@@ -51,13 +51,13 @@ export default function TerminalCard({
       <div className={`p-6 sm:p-8 flex-1 font-sans text-slate-200 relative z-10 ${bodyClassName}`}>
         {/* Optional Prompt Header Line */}
         {showPrompt && (
-          <div className="flex items-center gap-2 font-mono text-xs mb-4 text-purple-300/90 select-none">
+          <div className="flex items-center gap-2 font-mono text-xs mb-4 text-purple-300/90 select-none min-w-0 overflow-hidden">
             <Terminal className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span className="text-cyan-400 font-bold tracking-tight">{path}</span>
+            <span className="text-cyan-400 font-bold tracking-tight truncate">{path}</span>
             {promptText ? (
-              <span className="text-lime-300 font-medium">{promptText}</span>
+              <span className="text-lime-300 font-medium truncate">{promptText}</span>
             ) : null}
-            <span className="inline-block w-2.5 h-4 bg-lime-400 animate-pulse shadow-[0_0_8px_#a3e635]" />
+            <span className="inline-block w-2.5 h-4 shrink-0 bg-lime-400 animate-pulse shadow-[0_0_8px_#a3e635]" />
           </div>
         )}
 
