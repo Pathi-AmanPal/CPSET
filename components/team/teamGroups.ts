@@ -30,6 +30,8 @@ export const TEAM_GROUPS: TeamGroup[] = [
     blurb: "Guiding CPSET's research, privacy engineering and student security teams.",
     cards: [
       { name: "Dr. Syed Irfan", role: "CPSET Coordinator & Faculty Lead", photo: "/images/team/syed.jpeg", portrait: true },
+      { name: "Ms. Mehak Malhi", role: "Faculty Co-ordinator", photo: "/images/team/mehak-malhi.jpg", portrait: true },
+      { name: "Dr. Ankit Dubey", role: "Faculty Co-ordinator", photo: "/images/team/ankit-dubey.jpg", portrait: true },
     ],
   },
   {
